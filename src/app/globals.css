@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgb(139 92 246 / 0.16), transparent),
+    radial-gradient(700px 400px at -10% 30%, rgb(52 211 153 / 0.06), transparent),
+    #09090b;
+  color: #e4e4e7;
+}
+
+.placeholder {
+  background: rgb(251 191 36 / 0.12);
+  color: rgb(252 211 77);
+  border-bottom: 1px dashed rgb(251 191 36 / 0.6);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 150ms;
+}
+.btn-primary {
+  background: rgb(139 92 246);
+  color: white;
+}
+.btn-primary:hover {
+  background: rgb(124 58 237);
+}
+.btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  color: rgb(228 228 231);
+}
+.btn-ghost:hover {
+  border-color: rgb(167 139 250);
+}
