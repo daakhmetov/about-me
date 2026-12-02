@@ -6,7 +6,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "cyr
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "cyrillic"] });
 
 export const metadata: Metadata = {
-  title: "Dauren: AI developer",
+  title: "Даурен Ахметов: AI-разработчик",
   description: "About me: interests, learning, projects (VoxNote, Receiptly, GymLog) and what I want to learn next.",
 };
 

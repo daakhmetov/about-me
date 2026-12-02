@@ -103,36 +103,26 @@ function GitHubIcon() {
   );
 }
 
-function ContactLinks({ lang }: { lang: Lang }) {
+function ContactLinks() {
   const links = [
     { label: "GitHub", href: profile.github, value: profile.github.replace("https://", "") },
-    profile.telegram
-      ? { label: "Telegram", href: profile.telegram, value: profile.telegram.replace("https://t.me/", "@") }
-      : { label: "Telegram", href: "", value: "[[@telegram]]" },
-    profile.email
-      ? { label: "Email", href: `mailto:${profile.email}`, value: profile.email }
-      : { label: "Email", href: "", value: lang === "ru" ? "[[почта]]" : "[[email]]" },
-  ];
+    profile.telegram && { label: "Telegram", href: profile.telegram, value: profile.telegram.replace("https://t.me/", "@") },
+    profile.email && { label: "Email", href: `mailto:${profile.email}`, value: profile.email },
+  ].filter((l): l is { label: string; href: string; value: string } => Boolean(l));
   return (
     <div className="flex flex-wrap gap-3">
-      {links.map((l) =>
-        l.href ? (
-          <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="btn-ghost">
-            <span className="text-zinc-500">{l.label}</span> {l.value}
-          </a>
-        ) : (
-          <span key={l.label} className="btn-ghost cursor-default">
-            <span className="text-zinc-500">{l.label}</span> <Txt>{l.value}</Txt>
-          </span>
-        ),
-      )}
+      {links.map((l) => (
+        <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="btn-ghost">
+          <span className="text-zinc-500">{l.label}</span> {l.value}
+        </a>
+      ))}
     </div>
   );
 }
 
 export default function About({ lang }: { lang: Lang }) {
   const c = t[lang];
-  const hasPlaceholders = JSON.stringify(c).includes("[[") || !profile.telegram || !profile.email;
+  const hasPlaceholders = JSON.stringify(c).includes("[[");
   return (
     <div lang={c.htmlLang} className="relative">
       <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-zinc-950/75 backdrop-blur-md">
@@ -173,7 +163,7 @@ export default function About({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">{c.intro}</p>
             <div className="mt-8">
-              <ContactLinks lang={lang} />
+              <ContactLinks />
             </div>
           </div>
           <div className="order-first md:order-none">
@@ -228,6 +218,10 @@ export default function About({ lang }: { lang: Lang }) {
                 <Txt>{c.courses}</Txt>
               </div>
             </div>
+            <div className={`${card} p-5 sm:col-span-2`}>
+              <div className="text-sm text-zinc-500">{c.uniLabel}</div>
+              <div className="mt-1 text-zinc-200">{c.uni}</div>
+            </div>
           </div>
           <p className="mt-8 max-w-3xl leading-relaxed text-zinc-300">{c.learningText}</p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -278,7 +272,7 @@ export default function About({ lang }: { lang: Lang }) {
         <Section id="contact" title={c.contactTitle}>
           <div className={`${card} bg-gradient-to-br from-violet-500/10 to-emerald-400/5 p-6 sm:p-8`}>
             <p className="mb-6 text-lg text-zinc-300">{c.contactText}</p>
-            <ContactLinks lang={lang} />
+            <ContactLinks />
           </div>
         </Section>
       </main>

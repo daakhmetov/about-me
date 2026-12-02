@@ -7,7 +7,7 @@ export type Lang = "ru" | "en";
 export const profile = {
   github: "https://github.com/daakhmetov",
   telegram: "", // e.g. "https://t.me/username"
-  email: "", // e.g. "name@example.com"
+  email: "daurenakhmetov09@gmail.com",
   photo: "", // e.g. "/me.jpg" in /public; initials are shown while empty
   initials: "DA",
 };
@@ -144,29 +144,31 @@ export const t = {
     switchTo: "EN",
     switchHref: "/en",
     nav: { about: "Обо мне", learning: "Учёба", projects: "Проекты", next: "Планы", contact: "Контакты" },
-    name: "[[Даурен Ахметов]]",
+    name: "Даурен Ахметов",
     role: "Начинающий AI-разработчик",
-    location: "[[Алматы, Казахстан]]",
+    location: "Астана, Казахстан",
     intro:
       "Я делаю небольшие, но настоящие веб-продукты на Next.js и AI-моделях и выкладываю их на Vercel. Пишу код вместе с Claude Code: ставлю задачу, читаю и проверяю каждый diff, коммичу маленькими шагами.",
     available: "Ищу стажировку",
     aboutTitle: "Обо мне",
     aboutText:
-      "[[Как я пришёл в программирование и сколько им занимаюсь: одно-два предложения.]] Больше всего мне нравится момент, когда идея превращается в ссылку, которую можно открыть на телефоне и показать другу.",
+      "Я учусь на программной инженерии в Astana IT University. На учёбе писал бэкенд на Go и Node.js, а теперь делаю AI-продукты вместе с Claude Code. Больше всего мне нравится момент, когда идея превращается в ссылку, которую можно открыть на телефоне и показать другу.",
     interestsTitle: "Что меня интересует",
     interests: [
       { icon: "🤖", title: "AI в продуктах", text: "Не чат ради чата, а AI, который убирает рутину: расшифровать голос, прочитать чек." },
       { icon: "🛠️", title: "Свои инструменты", text: "Люблю решать собственные мелкие проблемы. Так появился GymLog." },
-      { icon: "🏋️", title: "Спорт", text: "[[Хожу в зал и записываю каждую тренировку.]]" },
-      { icon: "🌍", title: "Языки", text: "[[Казахский, русский, английский (уровень?).]] Поэтому все мои проекты понимают несколько языков." },
+      { icon: "🏋️", title: "Спорт", text: "Хожу в зал и записываю каждую тренировку. Отсюда и GymLog." },
+      { icon: "🌍", title: "Языки", text: "Казахский, русский и английский (B2). Поэтому все мои проекты понимают несколько языков." },
     ],
     learningTitle: "Как и чему я учусь",
-    study: "[[Университет / школа, специальность, курс]]",
+    study: "Astana IT University, бакалавриат «Программная инженерия», 2024–2027",
     studyLabel: "Учёба",
     coursesLabel: "Курсы",
-    courses: "[[CS50, курсы на YouTube / Udemy: что проходил]]",
+    courses: "Huawei Talent (MOOC), 2025: Overview of AI, Search and AI",
+    uniLabel: "Учебные проекты",
+    uni: "Event Ticketing System (Node.js, Express, MongoDB, JWT) и Library Management System (Go, Gin, PostgreSQL, React). Языки: Python, Go, C++, Java, JavaScript, Solidity.",
     learningText:
-      "Главный способ учиться для меня: брать реальную задачу и доводить её до продакшена. За последние недели на своих проектах я разобрался с:",
+      "Но главный способ учиться для меня: брать реальную задачу и доводить её до продакшена. На своих AI-проектах я разобрался с:",
     skills: [
       "Next.js App Router, Route Handlers, React 19",
       "TypeScript и валидация данных с Zod",
@@ -208,29 +210,31 @@ export const t = {
     switchTo: "RU",
     switchHref: "/",
     nav: { about: "About", learning: "Learning", projects: "Projects", next: "Next", contact: "Contact" },
-    name: "[[Dauren Akhmetov]]",
+    name: "Dauren Akhmetov",
     role: "Aspiring AI developer",
-    location: "[[Almaty, Kazakhstan]]",
+    location: "Astana, Kazakhstan",
     intro:
       "I build small but real web products with Next.js and AI models and ship them on Vercel. I write code together with Claude Code: I set the task, read and check every diff, and commit in small steps.",
     available: "Open to internships",
     aboutTitle: "About me",
     aboutText:
-      "[[How I got into programming and how long I've been at it: one or two sentences.]] My favourite moment is when an idea turns into a link you can open on your phone and show a friend.",
+      "I study Software Engineering at Astana IT University. At university I built backends in Go and Node.js, and now I build AI products together with Claude Code. My favourite moment is when an idea turns into a link you can open on your phone and show a friend.",
     interestsTitle: "What I'm into",
     interests: [
       { icon: "🤖", title: "AI in products", text: "Not chat for the sake of chat, but AI that removes busywork: transcribing a voice note, reading a receipt." },
       { icon: "🛠️", title: "Building my own tools", text: "I like fixing my own small problems. That's how GymLog happened." },
-      { icon: "🏋️", title: "Sport", text: "[[I go to the gym and log every workout.]]" },
-      { icon: "🌍", title: "Languages", text: "[[Kazakh, Russian, English (level?).]] That's why all my projects understand several languages." },
+      { icon: "🏋️", title: "Sport", text: "I go to the gym and log every workout. Hence GymLog." },
+      { icon: "🌍", title: "Languages", text: "Kazakh, Russian and English (B2). That's why all my projects understand several languages." },
     ],
     learningTitle: "How and what I'm learning",
-    study: "[[University / school, program, year]]",
+    study: "Astana IT University, BSc Software Engineering, 2024–2027",
     studyLabel: "Study",
     coursesLabel: "Courses",
-    courses: "[[CS50, YouTube / Udemy courses: which ones]]",
+    courses: "Huawei Talent (MOOC), 2025: Overview of AI, Search and AI",
+    uniLabel: "University projects",
+    uni: "Event Ticketing System (Node.js, Express, MongoDB, JWT) and Library Management System (Go, Gin, PostgreSQL, React). Languages: Python, Go, C++, Java, JavaScript, Solidity.",
     learningText:
-      "My main way to learn is to take a real problem and ship it. Over the last weeks my projects taught me:",
+      "But my main way to learn is to take a real problem and ship it. My AI projects taught me:",
     skills: [
       "Next.js App Router, Route Handlers, React 19",
       "TypeScript and data validation with Zod",
