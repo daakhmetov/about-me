@@ -6,7 +6,7 @@ export type Lang = "ru" | "en";
 
 export const profile = {
   github: "https://github.com/daakhmetov",
-  telegram: "", // e.g. "https://t.me/username"
+  telegram: "https://t.me/daurenakhm",
   email: "daurenakhmetov09@gmail.com",
   photo: "", // e.g. "/me.jpg" in /public; initials are shown while empty
   initials: "DA",
