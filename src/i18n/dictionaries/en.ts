@@ -24,7 +24,6 @@ export type Dictionary = {
   hero: {
     name: string;
     lead: string;
-    status: string;
     facts: { label: string; value: string }[];
     telegram: string;
     github: string;
@@ -44,7 +43,6 @@ export type Dictionary = {
     title: string;
     lead: string;
     steps: { title: string; text: string }[];
-    note: string;
   };
   background: {
     title: string;
@@ -65,10 +63,10 @@ export type Dictionary = {
 
 export const en: Dictionary = {
   meta: {
-    title: "Dauren Akhmetov: aspiring AI developer",
+    title: "Dauren Akhmetov: software developer",
     description:
-      "Software Engineering student in Astana. I build AI web apps with Next.js and Claude Code: VoxNote, Receiptly and GymLog.",
-    ogAlt: "Dauren Akhmetov, aspiring AI developer from Astana",
+      "Software Engineering student in Astana. I build web apps with Next.js: VoxNote, Receiptly and GymLog.",
+    ogAlt: "Dauren Akhmetov, software developer from Astana",
   },
   a11y: {
     skip: "Skip to content",
@@ -84,8 +82,7 @@ export const en: Dictionary = {
   nav: { work: "Projects", process: "How I work", background: "Background", next: "Next", contact: "Contact" },
   hero: {
     name: "Dauren Akhmetov",
-    lead: "I'm a Software Engineering student in Astana. This autumn I built and shipped three AI web apps with Next.js and Claude Code, and now I want to do the same on a real product team.",
-    status: "Looking for an internship",
+    lead: "I'm a Software Engineering student in Astana. This autumn I built and shipped three web apps with Next.js, and now I want to do the same on a real product team.",
     facts: [
       { label: "Based in", value: "Astana, Kazakhstan" },
       { label: "Studying", value: "Software Engineering, Astana IT University" },
@@ -143,21 +140,19 @@ export const en: Dictionary = {
     },
   },
   process: {
-    title: "How I work with Claude Code",
-    lead: "AI writes a lot of my code. I stay responsible for every line of it.",
+    title: "How I work",
+    lead: "Small steps, and every change checked before it ships.",
     steps: [
       { title: "Describe the result", text: "Who it is for and what should happen, not just \"write the code\"." },
       { title: "Read every diff", text: "I don't accept code I can't explain. If something is unclear, I ask until it is." },
       { title: "Check it myself", text: "In the browser, on my phone and with tests, before anything is merged." },
       { title: "Ship in small steps", text: "Small commits and pull requests that are easy to review and easy to roll back." },
     ],
-    note: "This page was made the same way: built with Claude Code, reviewed by me and shipped through pull requests.",
   },
   background: {
     title: "Background",
     education: [
       { label: "University", value: "Astana IT University, BSc in Software Engineering, 2024–2027" },
-      { label: "Courses", value: "Huawei Talent (MOOC), 2025: Overview of AI; Search and AI" },
       {
         label: "University projects",
         value:

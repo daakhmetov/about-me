@@ -14,11 +14,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
   return (
     <section aria-labelledby="hero-title" className="grid gap-10 pt-12 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
       <div className="motion-safe:animate-enter">
-        <p className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <span aria-hidden="true" className="size-2 rounded-full bg-sun motion-safe:animate-pulse-dot" />
-          {hero.status}
-        </p>
-        <h1 id="hero-title" className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 id="hero-title" className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           {hero.name}
         </h1>
         <p className="mt-6 max-w-[60ch] text-lg text-muted-foreground sm:text-xl sm:leading-relaxed">{hero.lead}</p>

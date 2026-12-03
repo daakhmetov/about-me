@@ -111,12 +111,6 @@
       transform: translateY(12px);
     }
   }
-  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
-  @keyframes pulse-dot {
-    50% {
-      opacity: 0.35;
-    }
-  }
 }
 
 @layer base {
