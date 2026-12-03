@@ -1,56 +1,161 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Class-based dark mode: an inline script sets .dark on <html> before first paint. */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Palette, named after Astana:
+ *   snow  - page background (light)      night - page background (dark)
+ *   ink   - text                          sky   - primary actions, links
+ *   sun   - the one warm accent: the "live" marker and the selected project
+ * Every surface token has a -foreground partner. Contrast is checked in tests/a11y.spec.ts.
+ */
 :root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.004 240);
+  --foreground: oklch(0.23 0.03 258);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.955 0.008 240);
+  --muted-foreground: oklch(0.45 0.025 255);
+  --primary: oklch(0.47 0.13 245);
+  --primary-foreground: oklch(0.99 0.003 240);
+  --accent: oklch(0.94 0.025 240);
+  --accent-foreground: oklch(0.3 0.06 250);
+  --sun: oklch(0.8 0.155 80);
+  --sun-foreground: oklch(0.25 0.05 70);
+  --border: oklch(0.9 0.01 245);
+  --ring: oklch(0.47 0.13 245);
+  --frame: oklch(0.25 0.02 258);
+}
+
+.dark {
   color-scheme: dark;
+  --background: oklch(0.17 0.02 258);
+  --foreground: oklch(0.95 0.008 240);
+  --card: oklch(0.215 0.022 258);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.24 0.02 258);
+  --muted-foreground: oklch(0.74 0.02 245);
+  --primary: oklch(0.76 0.11 235);
+  --primary-foreground: oklch(0.17 0.02 258);
+  --accent: oklch(0.28 0.035 250);
+  --accent-foreground: oklch(0.95 0.008 240);
+  --sun: oklch(0.83 0.14 82);
+  --sun-foreground: oklch(0.2 0.04 70);
+  --border: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.76 0.11 235);
+  --frame: oklch(0.32 0.02 258);
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-frame: var(--frame);
+  --color-black: oklch(0 0 0);
+  --color-white: oklch(1 0 0);
+  --color-transparent: transparent;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-literata), ui-serif, Georgia, serif;
 }
 
-body {
-  background:
-    radial-gradient(900px 500px at 85% -5%, rgb(139 92 246 / 0.16), transparent),
-    radial-gradient(700px 400px at -10% 30%, rgb(52 211 153 / 0.06), transparent),
-    #09090b;
-  color: #e4e4e7;
+@theme {
+  /* Type scale: only these sizes are used. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.35rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.8rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.85rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.2rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.6rem;
+  --text-4xl: 3.25rem;
+  --text-4xl--line-height: 1.08;
+  --text-5xl: 4.5rem;
+  --text-5xl--line-height: 1.02;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-enter: enter 700ms var(--ease-out-soft) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  @keyframes pulse-dot {
+    50% {
+      opacity: 0.35;
+    }
+  }
 }
 
-.placeholder {
-  background: rgb(251 191 36 / 0.12);
-  color: rgb(252 211 77);
-  border-bottom: 1px dashed rgb(251 191 36 / 0.6);
-  border-radius: 4px;
-  padding: 0 4px;
-}
-
-.btn-primary,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 150ms;
-}
-.btn-primary {
-  background: rgb(139 92 246);
-  color: white;
-}
-.btn-primary:hover {
-  background: rgb(124 58 237);
-}
-.btn-ghost {
-  border: 1px solid rgb(255 255 255 / 0.12);
-  color: rgb(228 228 231);
-}
-.btn-ghost:hover {
-  border-color: rgb(167 139 250);
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  ::selection {
+    background-color: var(--color-sun);
+    color: var(--color-sun-foreground);
+  }
 }
