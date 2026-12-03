@@ -29,7 +29,6 @@ export function ProcessSection({ dict }: { dict: Dictionary }) {
           </li>
         ))}
       </ol>
-      <p className="mt-6 max-w-2xl text-sm text-muted-foreground">{process.note}</p>
     </Section>
   );
 }

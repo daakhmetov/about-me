@@ -36,10 +36,6 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
           fontFamily: "Onest",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 30, color: "#4e5a70" }}>
-          <div style={{ width: 16, height: 16, borderRadius: 16, background: "#f2b632" }} />
-          {dict.hero.status}
-        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontFamily: "Literata", fontSize: 92, lineHeight: 1.05, letterSpacing: -2 }}>{dict.hero.name}</div>
           <div style={{ fontSize: 34, lineHeight: 1.4, color: "#4e5a70", maxWidth: 940 }}>{dict.meta.description}</div>
